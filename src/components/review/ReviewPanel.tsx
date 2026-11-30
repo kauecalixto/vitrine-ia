@@ -2,7 +2,7 @@
 
 import { useEffect, useState } from "react";
 import { AnimatePresence, animate, motion, useMotionValue, useTransform } from "motion/react";
-import { Braces, ClipboardCheck, FileCode2, Github, ScanSearch, X } from "lucide-react";
+import { Braces, CheckCircle2, ClipboardCheck, FileCode2, Github, ScanSearch, X } from "lucide-react";
 import { cn } from "@/lib/utils";
 import { reviewToIssues, type DesignReview, type Severity } from "@/lib/review/schema";
 import { useReview } from "./review-context";
@@ -88,6 +88,24 @@ function ReviewResult({ review, provider, modelId, ms }: { review: DesignReview;
           </p>
         </div>
       </motion.div>
+
+      {review.strengths.length > 0 && (
+        <div data-testid="review-strengths">
+          <h3 className="mb-2 text-xs font-semibold uppercase tracking-widest text-zinc-400">Pontos fortes</h3>
+          <ul className="flex flex-wrap gap-1.5">
+            {review.strengths.map((strength) => (
+              <li
+                key={strength}
+                className="inline-flex items-center gap-1.5 rounded-full border border-emerald-400/30 bg-emerald-500/15 px-2.5 py-1 text-xs text-emerald-200"
+                data-testid="review-strength"
+              >
+                <CheckCircle2 className="h-3.5 w-3.5" />
+                {strength}
+              </li>
+            ))}
+          </ul>
+        </div>
+      )}
 
       <div className="flex items-center justify-between">
         <h3 className="text-xs font-semibold uppercase tracking-widest text-zinc-400">

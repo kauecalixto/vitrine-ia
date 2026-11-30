@@ -40,6 +40,7 @@ test("devolve um DesignReview validado pelo schema (end to end com o mock)", asy
   const review = DesignReview.parse(json.review);
   expect(review.score).toBeGreaterThanOrEqual(0);
   expect(review.issues.length).toBeGreaterThan(0);
+  expect(review.strengths.length).toBeGreaterThan(0);
   // O mock aponta para arquivos que existem de verdade no projeto
   for (const issue of review.issues) {
     expect(Object.keys(files)).toContain(issue.file);

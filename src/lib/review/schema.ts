@@ -29,6 +29,7 @@ export const ReviewIssue = z.object({
 export const DesignReview = z.object({
   score: z.number().min(0).max(100),
   summary: z.string(),
+  strengths: z.array(z.string()).describe("Pontos fortes do design, curtos"),
   issues: z.array(ReviewIssue),
 });
 

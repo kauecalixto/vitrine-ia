@@ -7,6 +7,7 @@ import { reviewToIssues, DesignReview } from "@/lib/review/schema";
 const REVIEW = {
   score: 62,
   summary: "Landing funcional, mas com problemas de interação e contraste.",
+  strengths: ["Estrutura de seções clara"],
   issues: [
     {
       id: "demo-site-cta-no-hover",
@@ -46,6 +47,6 @@ describe("reviewToIssues (contrato Aula 1 ↔ Aula 2)", () => {
   });
 
   it("o schema zod rejeita review fora do formato", () => {
-    expect(() => DesignReview.parse({ score: 120, summary: "x", issues: [] })).toThrow();
+    expect(() => DesignReview.parse({ score: 120, summary: "x", strengths: [], issues: [] })).toThrow();
   });
 });

@@ -64,6 +64,8 @@ test("prompt → streaming → timeline → preview → código → Design Revie
   await expect(page.getByTestId("review-panel")).toBeVisible();
   await expect(page.getByTestId("review-summary")).not.toBeEmpty();
   if (isMock) await expect(page.getByTestId("review-issue")).toHaveCount(3);
+  await expect(page.getByTestId("review-strengths")).toBeVisible();
+  if (isMock) await expect(page.getByTestId("review-strength")).toHaveCount(3);
 
   await page.getByRole("button", { name: "JSON" }).click();
   const raw = await page.getByTestId("review-json").textContent();

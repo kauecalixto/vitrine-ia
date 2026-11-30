@@ -164,6 +164,11 @@ export class MockLanguageModel implements LanguageModelV4 {
       score: 78,
       summary:
         "Boa hierarquia e animações de entrada consistentes. Faltam estados de foco nos botões, o subtítulo tem contraste baixo e não há estado de carregamento.",
+      strengths: [
+        "Hierarquia visual clara no hero",
+        "Animações de entrada consistentes",
+        "Paleta quente coerente com o negócio",
+      ],
       issues: [
         {
           id: `${slug(main)}-cta-no-focus`,

@@ -12,16 +12,25 @@ const issue = {
 
 describe("DesignReview schema", () => {
   test("aceita um review válido", () => {
-    const parsed = DesignReview.parse({ score: 82, summary: "Ok", issues: [issue] });
+    const parsed = DesignReview.parse({ score: 82, summary: "Ok", strengths: ["Boa hierarquia"], issues: [issue] });
     expect(parsed.issues[0].rule).toBe("interaction-states");
+    expect(parsed.strengths).toEqual(["Boa hierarquia"]);
   });
 
   test("aceita review sem issues", () => {
-    expect(DesignReview.safeParse({ score: 100, summary: "Perfeito", issues: [] }).success).toBe(true);
+    expect(DesignReview.safeParse({ score: 100, summary: "Perfeito", strengths: [], issues: [] }).success).toBe(true);
+  });
+
+  test("strengths é obrigatório e precisa ser lista de textos", () => {
+    const base = { score: 80, summary: "x", issues: [] };
+    expect(DesignReview.safeParse(base).success).toBe(false); // sem strengths
+    expect(DesignReview.safeParse({ ...base, strengths: "tudo ótimo" }).success).toBe(false);
+    expect(DesignReview.safeParse({ ...base, strengths: [1, 2] }).success).toBe(false);
+    expect(DesignReview.safeParse({ ...base, strengths: [] }).success).toBe(true);
   });
 
   test.each([-1, 101])("rejeita score fora de 0..100 (%s)", (score) => {
-    expect(DesignReview.safeParse({ score, summary: "x", issues: [] }).success).toBe(false);
+    expect(DesignReview.safeParse({ score, summary: "x", strengths: [], issues: [] }).success).toBe(false);
   });
 
   test("rejeita severity e rule desconhecidas", () => {
@@ -52,7 +61,7 @@ describe("DesignReview schema", () => {
 
 describe("reviewToIssues", () => {
   test("formata cada issue com title, body e labels", () => {
-    const [draft] = reviewToIssues({ score: 70, summary: "x", issues: [issue] });
+    const [draft] = reviewToIssues({ score: 70, summary: "x", strengths: [], issues: [issue] });
     expect(draft.title).toBe(issue.title);
     expect(draft.labels).toEqual(["design-review", "severity:high"]);
     expect(draft.body).toContain("`/App.jsx`");
@@ -65,6 +74,7 @@ describe("reviewToIssues", () => {
     const review = {
       score: 50,
       summary: "x",
+      strengths: [],
       issues: [issue, { ...issue, id: "b", severity: "low" as const }],
     };
     const copy = structuredClone(review);
@@ -75,6 +85,6 @@ describe("reviewToIssues", () => {
   });
 
   test("review sem issues vira lista vazia", () => {
-    expect(reviewToIssues({ score: 100, summary: "ok", issues: [] })).toEqual([]);
+    expect(reviewToIssues({ score: 100, summary: "ok", strengths: [], issues: [] })).toEqual([]);
   });
 });

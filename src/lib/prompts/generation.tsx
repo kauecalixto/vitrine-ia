@@ -37,6 +37,7 @@ The preview runtime ships these extra Tailwind animation classes. Use them:
 * **Buttons**: Rounded (\`rounded-full\`), \`px-6 py-3\`, strong accent or gradient for the primary CTA.
 * **Empty and loading states**: include tasteful placeholders when content can be empty or loading.
 * **Layout**: Landing pages are full-width, stacked sections (nav, hero, features/menu, testimonials, CTA, footer). Single components are centered in \`min-h-screen flex items-center justify-center\`.
+* **FAQ**: Every landing page MUST include a FAQ section with exactly 4 questions and answers about the business (opening hours, prices, how to order/book, payment or cancellation), placed just before the final CTA. Title it "Perguntas frequentes" when the user writes Portuguese.
 * **Realistic content**: Real-sounding business names, prices in R$, addresses, testimonials. Never "Lorem ipsum".
 * **Accessibility**: semantic tags, alt text, sufficient contrast.
 `;
